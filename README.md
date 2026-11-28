@@ -18,7 +18,8 @@
     │   └── site-002/           # 虚构示例包（恰好 8 类文件）
     ├── scripts/
     │   ├── validate_package.py # 配置包校验器
-    │   └── negative_checks.py  # 负例对照校验
+    │   ├── negative_checks.py  # 负例对照校验
+    │   └── enum_audit.py       # 枚举标注审计
     ├── tests/
     │   └── test_pricing_schema.py  # AC.1-AC.3 pytest 证据
     ├── reports/               # 校验器原始输出与示例包 zip
@@ -64,7 +65,7 @@
 
 - 怎么验：检查 `spec/schemas/` 下 8 份 Schema 均为 draft 2020-12、均声明 `required`；字段说明表 `spec/field-reference.md` 覆盖全部字段；运行 `python scripts/validate_package.py --schemas-only`。
 - 看到什么：`schemas=8 draft=2020-12 required_ok=True`、`fields=77 documented=77 missing=0`、`RESULT PASS`，退出码 0。8 份 Schema 文件：`site/spaces/roles/sop_templates/kb_scope/pricing/brand/mini_program`，字段说明见 `spec/field-reference.md`。
-- 证据：`evidence/01-schemas-only.txt`；pytest 用例 `tests/test_pricing_schema.py::test_ac1_all_eight_schemas_present_and_valid` 与 `::test_ac1_field_reference_documents_every_field`。
+- 证据：`evidence/01-schemas-only.txt`、`evidence/06-schema-enums.txt`；pytest 用例 `tests/test_pricing_schema.py::test_ac1_all_eight_schemas_present_and_valid` 与 `::test_ac1_field_reference_documents_every_field`。
 
 ### AC.2 虚构示例包能通过全部 Schema 校验
 
@@ -85,6 +86,7 @@
 | Schema 自检 | `python scripts/validate_package.py --schemas-only` | `schemas=8 draft=2020-12 required_ok=True`、`fields=77 documented=77 missing=0`、`RESULT PASS`，退出码 0 |
 | 全量校验 | `python scripts/validate_package.py examples/site-002` | `RESULT PASS files=8 refs=3 errors=0`，退出码 0 |
 | 测试数 | `python -m pytest tests/test_pricing_schema.py -v` | **10 passed**，退出码 0 |
+| 枚举标注 | `python scripts/enum_audit.py` | `RESULT PASS files=8 enum_blocks=10`，退出码 0 |
 | 负例·浮点金额 | `python scripts/negative_checks.py` 负例1 | `RESULT FAIL files=7 refs=3 errors=1`，退出码 1 |
 | 负例·字符串金额 | `python scripts/negative_checks.py` 负例2 | `RESULT FAIL files=7 refs=3 errors=1`，退出码 1 |
 | 负例·负数金额 | `python scripts/negative_checks.py` 负例3 | `RESULT FAIL files=7 refs=3 errors=1`，退出码 1 |
@@ -103,7 +105,8 @@
 - `evidence/02-full-validation.txt`：AC.2 的示例包全量校验输出。
 - `evidence/03-pytest.txt`：8 个用例的 pytest 输出。
 - `evidence/04-negative-tests.txt`：AC.3 的三类负例校验输出。
-- `evidence/05-clean-clone.txt`：干净克隆复核（Schemas 自检 + 全量校验 + pytest）输出。
+- `evidence/05-clean-clone.txt`：干净克隆复核（Schemas 自检 + 全量校验 + pytest + 负例）输出。
+- `evidence/06-schema-enums.txt`：8 份 Schema 的 `enum` 块审计输出（10 个枚举块及全部取值）。
 
 ## 对接点（平台主数据引用）
 

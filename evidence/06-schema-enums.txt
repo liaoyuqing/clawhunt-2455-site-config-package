@@ -1,0 +1,22 @@
+brand.schema.json          enum_blocks= 2 required_top= 4
+kb_scope.schema.json       enum_blocks= 1 required_top= 3
+mini_program.schema.json   enum_blocks= 1 required_top= 4
+pricing.schema.json        enum_blocks= 3 required_top= 4
+roles.schema.json          enum_blocks= 0 required_top= 3
+site.schema.json           enum_blocks= 2 required_top= 7
+sop_templates.schema.json  enum_blocks= 0 required_top= 3
+spaces.schema.json         enum_blocks= 1 required_top= 3
+TOTAL_ENUM_BLOCKS=10
+
+enum values (field -> allowed values)
+  primary_color          #1F5AA6, #0E7C66, #B4632B, #2B2F36, #5A6472, #8A94A6
+  media_type             image/svg+xml, image/png
+  visibility             public, org, site, role
+  items                  lecture, salon, workshop, matchmaking, open_day
+  currency               CNY
+  item_type              meeting_room, workstation, service, event_space
+  unit                   hour, day, month, event
+  timezone               Asia/Shanghai, Asia/Singapore, Asia/Hong_Kong, Asia/Tokyo, UTC
+  items                  member_crm, knowledge_base, sop_workbench, resource_matching, business_ops, mini_program, portal, dashboard, ai_assistant
+  area_type              lobby, office, meeting, event, service
+RESULT PASS files=8 enum_blocks=10

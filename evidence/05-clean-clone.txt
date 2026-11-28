@@ -1,8 +1,8 @@
-### clean clone verification generated 2026-11-28 14:08:45
+### clean clone verification generated 2026-11-28 14:16:08
 ### interpreter: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe
 ### clone source: E:/AI接单/Clawhunt-2/delivery/work/2455/clawhunt-2455-site-config-package
-### source repo HEAD: c2d632f88be73d0be239d6c3d53f6e063d7ff62d
-### clean clone HEAD: c2d632f88be73d0be239d6c3d53f6e063d7ff62d
+### source repo HEAD: 73c604606949d554ec410e049329a2ca7d02ed10
+### clean clone HEAD: 73c604606949d554ec410e049329a2ca7d02ed10
 ### clean clone path: E:/AI接单/Clawhunt-2/delivery/work/2455/clean
 
 ### command: python scripts/validate_package.py --schemas-only
@@ -30,7 +30,7 @@ RESULT PASS files=8 refs=3 errors=0
 ### command: python -m pytest tests/test_pricing_schema.py -q
 ### pytest EXIT=0
 ..........                                                               [100%]
-10 passed in 0.29s
+10 passed in 0.28s
 
 ### command: python scripts/negative_checks.py
 ### negative_checks EXIT=0
