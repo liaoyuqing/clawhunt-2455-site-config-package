@@ -1,0 +1,22 @@
+### command: clean clone + schemas-only + full validation + pytest
+### source repo HEAD: 3843e2f3150c5b2b32ee0eec114768a9c959708f
+schemas=8 draft=2020-12 required_ok=True
+fields=77 documented=77 missing=0
+RESULT PASS
+[ok] site.yaml
+[ok] spaces.yaml
+[ok] roles.yaml
+[ok] sop_templates.yaml
+[ok] kb_scope.yaml
+pricing.money_fields=3 all_integer_min0=True unit=cents
+[ok] pricing.yaml
+[ok] brand/brand.yaml
+[ok] mini_program.yaml
+[ok] ref spaces.booking_rule_code
+[ok] ref roles.permission_template
+[ok] ref sop_templates.template_code
+RESULT PASS files=8 refs=3 errors=0
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........                                                                 [100%]
+8 passed in 0.25s
+### EXIT=0
