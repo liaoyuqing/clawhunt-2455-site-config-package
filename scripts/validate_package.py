@@ -6,7 +6,8 @@
   python scripts/validate_package.py --schemas-only
       只校验 8 份 Schema 自身：draft 版本、required 完整性、字段数与字段说明表一致。
   python scripts/validate_package.py examples/site-002
-      校验配置包目录：目录完整性、8 类文件逐一 Schema 校验、跨文件引用解析、金额约束。
+      校验配置包目录：目录完整性（恰好 8 类文件）、逐一 Schema 校验、
+      跨文件引用解析（对照 spec/reference-data/ 下的平台主数据参考数据）、金额约束。
 
 仅依赖标准库 + jsonschema 4.x + PyYAML；不访问网络、不连接数据库、不需要密钥。
 """
@@ -24,7 +25,7 @@ from jsonschema import Draft202012Validator
 REPO = Path(__file__).resolve().parent.parent
 SCHEMA_DIR = REPO / "spec" / "schemas"
 FIELD_REF = REPO / "spec" / "field-reference.md"
-STUB_DIR = REPO / "examples" / "_stubs"
+REF_DIR = REPO / "spec" / "reference-data"
 
 # 8 类文件：键 -> (Schema 文件名, 包内相对路径, 展示名)
 PACKAGE_FILES = [
@@ -37,7 +38,7 @@ PACKAGE_FILES = [
     ("brand", "brand.schema.json", "brand/brand.yaml"),
     ("mini_program", "mini_program.schema.json", "mini_program.yaml"),
 ]
-PACKAGE_EXTRAS = {"README.md", "package.yaml"}
+PACKAGE_EXTRAS = {"README.md"}
 MONEY_FIELDS = ("unit_price_cents", "deposit_cents", "service_fee_cents")
 
 
@@ -51,8 +52,9 @@ def load_yaml(path: Path) -> Any:
         return yaml.safe_load(fh)
 
 
-def load_stub(name: str) -> Any:
-    return load_yaml(STUB_DIR / name)
+def load_ref(name: str) -> Any:
+    """读取平台主数据的只读参考数据（供引用校验，不属于配置包内容）。"""
+    return load_yaml(REF_DIR / name)
 
 
 def count_schema_fields(schema: dict) -> int:
@@ -218,7 +220,7 @@ def validate_package(pkg_dir: Path) -> int:
     # 跨文件引用
     try:
         spaces = load_yaml(pkg_dir / "spaces.yaml") or {}
-        rule_codes = {r["code"] for r in (load_stub("booking-rules.yaml").get("rules") or [])}
+        rule_codes = {r["code"] for r in (load_ref("booking-rules.yaml").get("rules") or [])}
         raw_spaces = (pkg_dir / "spaces.yaml").read_text(encoding="utf-8")
         bad_codes: list[str] = []
         for floor in spaces.get("floors") or []:
@@ -239,7 +241,7 @@ def validate_package(pkg_dir: Path) -> int:
 
     try:
         roles = load_yaml(pkg_dir / "roles.yaml") or {}
-        template_keys = set((load_stub("permissions.yaml").get("permission_templates") or {}).keys())
+        template_keys = set((load_ref("permissions.yaml").get("permission_templates") or {}).keys())
         raw_roles = (pkg_dir / "roles.yaml").read_text(encoding="utf-8")
         bad = [r.get("permission_template") for r in roles.get("roles") or []
                if r.get("permission_template") not in template_keys]
@@ -257,7 +259,7 @@ def validate_package(pkg_dir: Path) -> int:
         sops = load_yaml(pkg_dir / "sop_templates.yaml") or {}
         stub_pairs = {
             (t["template_code"], t["version"])
-            for t in (load_stub("sop-templates.yaml").get("templates") or [])
+            for t in (load_ref("sop-templates.yaml").get("templates") or [])
         }
         raw_sops = (pkg_dir / "sop_templates.yaml").read_text(encoding="utf-8")
         bad = [(t.get("template_code"), t.get("version")) for t in sops.get("templates") or []

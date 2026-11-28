@@ -59,5 +59,21 @@ pricing.money_fields=3 all_integer_min0=True unit=cents
 RESULT FAIL files=8 refs=2 errors=1
 ref spaces.yaml:12 booking_rule_code=RB-999 not found
 expect: ref spaces.yaml:12 booking_rule_code=RB-999 not found | exit=1
-NEGATIVE_CHECKS PASS cases=4 not_intercepted=0
+==== 负例5 多出第 9 类文件 ====
+[ok] site.yaml
+[ok] spaces.yaml
+[ok] roles.yaml
+[ok] sop_templates.yaml
+[ok] kb_scope.yaml
+pricing.money_fields=3 all_integer_min0=True unit=cents
+[ok] pricing.yaml
+[ok] brand/brand.yaml
+[ok] mini_program.yaml
+[ok] ref spaces.booking_rule_code
+[ok] ref roles.permission_template
+[ok] ref sop_templates.template_code
+RESULT FAIL files=8 refs=3 errors=1
+unexpected file: package.yaml
+expect: unexpected file: package.yaml | exit=1
+NEGATIVE_CHECKS PASS cases=5 not_intercepted=0
 ### EXIT=0

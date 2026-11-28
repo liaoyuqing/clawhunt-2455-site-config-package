@@ -1,16 +1,17 @@
 ### command: python -m zipfile -l reports/site-002.zip
-File Name                                             Modified             Size
-site-002/                                      2026-11-28 12:49:46            0
-site-002/README.md                             2026-11-28 12:33:48          629
-site-002/brand/                                2026-11-28 12:33:48            0
-site-002/brand/brand.yaml                      2026-11-28 12:33:48          119
-site-002/brand/logo.svg                        2026-11-28 12:33:48          272
-site-002/kb_scope.yaml                         2026-11-28 12:33:04          273
-site-002/mini_program.yaml                     2026-11-28 12:33:46          356
-site-002/package.yaml                          2026-11-28 12:32:42          176
-site-002/pricing.yaml                          2026-11-28 12:33:04          621
-site-002/roles.yaml                            2026-11-28 12:33:04          360
-site-002/site.yaml                             2026-11-28 12:32:42          330
-site-002/sop_templates.yaml                    2026-11-28 12:33:04          271
-site-002/spaces.yaml                           2026-11-28 12:49:46         1244
+File Name Size
+site-002/                                                 0
+site-002/README.md                                      740
+site-002/kb_scope.yaml                                  273
+site-002/mini_program.yaml                              356
+site-002/pricing.yaml                                   621
+site-002/roles.yaml                                     360
+site-002/site.yaml                                      330
+site-002/sop_templates.yaml                             271
+site-002/spaces.yaml                                   1244
+site-002/brand/                                           0
+site-002/brand/brand.yaml                               119
+site-002/brand/logo.svg                                 272
+
+### total entries=12 files=10 bytes=3946
 ### EXIT=0

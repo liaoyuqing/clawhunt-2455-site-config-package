@@ -1,0 +1,9 @@
+# 机构 SOP 模板库索引参考数据（平台既有主数据的只读副本，用于引用校验）。
+# 对接点：生产环境由机构模板库提供索引；替换时保持 template_code 与 version 组合不变。
+templates:
+  - template_code: SOP-ONB-01
+    version: v1.0.0
+    name: 新会员入驻
+  - template_code: SOP-OPS-01
+    version: v2.1.0
+    name: 会所日常运营

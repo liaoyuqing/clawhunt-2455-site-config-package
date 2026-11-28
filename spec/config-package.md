@@ -11,8 +11,7 @@
 ## 2. 目录结构
 
     配置包根目录/
-    ├── package.yaml          # 配置包元信息（包名、版本、描述）
-    ├── README.md             # 该配置包的说明
+    ├── README.md             # 该配置包的说明（不在 8 类之内，可省略）
     ├── site.yaml             # 1. 会所基础信息
     ├── spaces.yaml           # 2. 空间与场地
     ├── roles.yaml            # 3. 角色与权限模板
@@ -24,13 +23,15 @@
     │   └── logo.svg          # 品牌资产
     └── mini_program.yaml     # 8. 小程序入口
 
+**配置包内恰好只有这 8 类文件**（`brand/` 目录下允许品牌资产如 `logo.svg`）。`package_version` 是这 8 类文件**各自顶层都必填**的字段，不是单独的第 9 个元信息文件——校验器会对多余文件报 `unexpected file`。
+
 配套目录（支撑校验，不属于配置包内容）：
 
 - `spec/schemas/`：8 份 JSON Schema（draft 2020-12）。
 - `spec/field-reference.md`：字段说明表（77 个字段）。
 - `spec/config-package.md`：本规范文档。
+- `spec/reference-data/`：平台既有主数据的只读参考数据（预约规则字典、权限模板库、机构 SOP 模板库索引），供引用校验对照，不属于配置包。
 - `examples/site-002/`：虚构示例包（8 类文件齐全）。
-- `examples/_stubs/`：跨文件引用桩（booking-rules / permissions / sop-templates）。
 - `scripts/validate_package.py`：校验器。
 
 ## 3. 八类文件与 Schema
@@ -78,12 +79,12 @@
 
 > 说明：配置包内的 YAML 字段遵循本规范定义的 Schema；平台业务表字段约定作用于平台数据库模型，两者相互独立、不冲突。
 
-## 7. 跨文件引用桩（对接点）
+## 7. 跨文件引用（对接点）
 
-配置包中的引用不在包内自证，而是引用平台既有数据，校验时使用接口桩：
+配置包中的引用指向平台既有主数据，校验时对照 `spec/reference-data/` 下三份只读参考数据：
 
-- `spaces.yaml` 的 `booking_rule_code` 引用 `examples/_stubs/booking-rules.yaml` 的 `rules[].code`。
-- `roles.yaml` 的 `permission_template` 引用 `examples/_stubs/permissions.yaml` 的 `permission_templates`。
-- `sop_templates.yaml` 的 `template_code` + `version` 引用 `examples/_stubs/sop-templates.yaml` 的 `templates`。
+- `spaces.yaml` 的 `booking_rule_code` 必须在预约规则字典 `spec/reference-data/booking-rules.yaml` 的 `rules[].code` 集合中。
+- `roles.yaml` 的 `permission_template` 必须是权限模板库 `spec/reference-data/permissions.yaml` 的 `permission_templates` 中的键。
+- `sop_templates.yaml` 的 `template_code` + `version` 组合必须存在于机构 SOP 模板库索引 `spec/reference-data/sop-templates.yaml` 的 `templates` 中。
 
-平台真实接口就绪后，将桩替换为对应 API 即可，字段键名保持一致。
+这三份参考数据是平台主数据的只读副本，仅用于本地校验，**不是**配置包的一部分，也不是额外依赖（不联网、不读数据库）。平台侧主数据变更时，替换参考数据文件即可，Schema 与校验器无需改动。

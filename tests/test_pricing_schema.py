@@ -107,6 +107,31 @@ def test_ac3_negative_price_is_rejected(tmp_path):
     assert v.main([str(pkg)]) != 0
 
 
+def test_ac2_package_contains_exactly_eight_file_types():
+    """配置包内只允许 8 类文件（brand/ 下品牌资产例外），不允许第 9 类元信息文件。"""
+    allowed = {rel for _k, _s, rel in PACKAGE_FILES}
+    found = set()
+    for path in SITE.rglob("*"):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(SITE).as_posix()
+        if rel == "README.md":
+            continue
+        if rel.startswith("brand/"):
+            found.add("brand/brand.yaml" if rel != "brand/brand.yaml" else rel)
+            continue
+        found.add(rel)
+    assert found == allowed, "unexpected or missing: " + str(found ^ allowed)
+
+
+def test_ac2_extra_file_is_rejected(tmp_path):
+    """多出一个非 8 类文件时必须判失败。"""
+    def mutate(dst):
+        (dst / "package.yaml").write_text("package_version: v1.0.0\n", encoding="utf-8")
+    pkg = _bad_copy(tmp_path, mutate)
+    assert v.main([str(pkg)]) != 0
+
+
 def test_ac3_bad_ref_is_rejected(tmp_path):
     def mutate(dst):
         path = dst / "spaces.yaml"

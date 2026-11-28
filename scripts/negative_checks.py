@@ -2,11 +2,12 @@
 # -*- coding: utf-8 -*-
 """负例对照校验（ClawHunt 2455）。
 
-对 examples/site-002 做 4 处故意易感改动，证明校验器与测试确实能变红：
+对 examples/site-002 做 5 处故意易感改动，证明校验器与测试确实能变红：
   1. 金额写成浮点 -> expected integer
   2. 金额写成带引号字符串 -> expected integer
   3. 金额写成负数 -> minimum: 0
   4. 预约规则编码改成不存在 -> not found
+  5. 配置包里多出一个第 9 类文件 -> unexpected file
 
 用法：python scripts/negative_checks.py
 """
@@ -69,12 +70,17 @@ def _bad_ref(pkg: Path) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+def _extra_file(pkg: Path) -> None:
+    (pkg / "package.yaml").write_text("package_version: v1.0.0\n", encoding="utf-8")
+
+
 def main() -> int:
     cases = [
         ("负例1 金额为浮点 128.00", _float, "pricing.yaml:8 unit_price_cents expected integer"),
         ("负例2 金额为字符串 128.00", _quoted, "pricing.yaml:8 unit_price_cents expected integer"),
         ("负例3 金额为负数 -1", _negative, "pricing.yaml:16 deposit_cents minimum: 0"),
         ("负例4 预约规则编码不存在", _bad_ref, "ref spaces.yaml:12 booking_rule_code=RB-999 not found"),
+        ("负例5 多出第 9 类文件", _extra_file, "unexpected file: package.yaml"),
     ]
     not_intercepted = 0
     for name, mutate, expect in cases:
