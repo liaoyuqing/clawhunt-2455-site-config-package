@@ -38,7 +38,8 @@ PACKAGE_FILES = [
     ("brand", "brand.schema.json", "brand/brand.yaml"),
     ("mini_program", "mini_program.schema.json", "mini_program.yaml"),
 ]
-PACKAGE_EXTRAS = {"README.md"}
+# 配置包内只允许这 8 类文件；brand/ 目录下允许品牌资产（如 logo）。不允许任何多余文件。
+PACKAGE_EXTRAS: set[str] = set()
 MONEY_FIELDS = ("unit_price_cents", "deposit_cents", "service_fee_cents")
 
 

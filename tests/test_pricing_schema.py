@@ -115,8 +115,6 @@ def test_ac2_package_contains_exactly_eight_file_types():
         if not path.is_file():
             continue
         rel = path.relative_to(SITE).as_posix()
-        if rel == "README.md":
-            continue
         if rel.startswith("brand/"):
             found.add("brand/brand.yaml" if rel != "brand/brand.yaml" else rel)
             continue
