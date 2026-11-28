@@ -87,3 +87,20 @@
 - `sop_templates.yaml` 的 `template_code` + `version` 组合必须存在于机构 SOP 模板库索引 `spec/reference-data/sop-templates.yaml` 的 `templates` 中。
 
 这三份参考数据是平台主数据的只读副本，仅用于本地校验，**不是**配置包的一部分，也不是额外依赖（不联网、不读数据库）。平台侧主数据变更时，替换参考数据文件即可，Schema 与校验器无需改动。
+## 8. 导入顺序
+
+配置包必须先整体校验通过、再按下列顺序导入。顺序由依赖关系决定，不可随意调换：
+
+| 顺序 | 文件 | 前置条件 | 说明 |
+| --- | --- | --- | --- |
+| 0 | （校验） | — | `python scripts/validate_package.py <包目录>` 退出码 0，否则不进入导入 |
+| 1 | `site.yaml` | 所属 `org_id` 在组织主数据中存在 | 建会所主记录，拿到 `site_id`；后续所有文件都以它归属 |
+| 2 | `brand/brand.yaml` | 会所已存在 | 写入会所级品牌覆盖值；`primary_color` 须在品牌规范允许列表内 |
+| 3 | `spaces.yaml` | 预约规则字典已就绪 | 楼层→区域→会议室/工位；`booking_rule_code` 必须先在规则字典中命中 |
+| 4 | `roles.yaml` | 权限模板库已就绪；`site_id` 已生成 | 岗位角色与编制，不含人员信息；账号另行开通 |
+| 5 | `sop_templates.yaml` | SOP 模板库索引已就绪 | 启用模板编码与版本，及会所级 SLA 覆盖值 |
+| 6 | `kb_scope.yaml` | 角色已导入 | 知识库共享范围引用角色编码，故须在 `roles.yaml` 之后 |
+| 7 | `pricing.yaml` | 空间已导入 | 价目项可按 `item_code` 与空间绑定；金额单位为分 |
+| 8 | `mini_program.yaml` | 会所与空间已导入 | 小程序首页模块与可见活动类型，最后落库 |
+
+同一 `site_code` 重复导入视为一次覆盖更新：以 `package_version` 较高者为准，版本相同时拒绝导入并报冲突。
