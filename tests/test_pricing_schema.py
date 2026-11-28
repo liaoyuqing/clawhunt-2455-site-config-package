@@ -7,8 +7,11 @@
 """
 from __future__ import annotations
 
+import io
+import json
 import shutil
 import sys
+from contextlib import redirect_stdout
 from pathlib import Path
 
 import pytest
@@ -22,6 +25,7 @@ SCRIPT = REPO / "scripts" / "validate_package.py"
 
 sys.path.insert(0, str(REPO / "scripts"))
 import validate_package as v  # noqa: E402
+import verify_min as vm  # noqa: E402
 
 PACKAGE_FILES = [
     ("site", "site.schema.json", "site.yaml"),
@@ -137,3 +141,19 @@ def test_ac3_bad_ref_is_rejected(tmp_path):
         path.write_text(text, encoding="utf-8")
     pkg = _bad_copy(tmp_path, mutate)
     assert v.main([str(pkg)]) != 0
+def test_ac1_schemas_have_no_fetchable_https_id():
+    """$id 一律用 URN，避免校验器尝试解析/抓取外部 URI。"""
+    for schema_path in sorted(SCHEMAS.glob("*.schema.json")):
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        assert schema["$id"].startswith("urn:"), schema_path.name
+        assert not schema["$id"].startswith(("http://", "https://")), schema_path.name
+
+
+def test_verify_min_reports_three_refs():
+    """内联的小校验器必须与主校验器给出同一组结论（files=8 refs=3）。"""
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = vm.check(str(SITE), str(SCHEMAS))
+    out = buf.getvalue()
+    assert code == 0
+    assert "files=8 refs=3 errors=0" in out

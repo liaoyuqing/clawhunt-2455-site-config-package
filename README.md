@@ -86,7 +86,7 @@
 | --- | --- | --- |
 | Schema 自检 | `python scripts/validate_package.py --schemas-only` | `schemas=8 draft=2020-12 required_ok=True`、`fields=77 documented=77 missing=0`、`RESULT PASS`，退出码 0 |
 | 全量校验 | `python scripts/validate_package.py examples/site-002` | `RESULT PASS files=8 refs=3 errors=0`，退出码 0 |
-| 测试数 | `python -m pytest tests/test_pricing_schema.py -v` | **10 passed**，退出码 0 |
+| 测试数 | `python -m pytest tests/test_pricing_schema.py -v` | **12 passed**，退出码 0 |
 | 最小校验器 | `python scripts/verify_min.py examples/site-002 spec/schemas` | `files=8 errors=0`，退出码 0（与交付正文 4.1 节内联源码逐字同源） |
 | 枚举标注 | `python scripts/enum_audit.py` | `RESULT PASS files=8 enum_blocks=10`，退出码 0 |
 | 负例·浮点金额 | `python scripts/negative_checks.py` 负例1 | `RESULT FAIL files=7 refs=3 errors=1`，退出码 1 |
@@ -105,7 +105,7 @@
 - `reports/zip-manifest.txt`：zip 内文件清单。
 - `evidence/01-schemas-only.txt`：AC.1 的 Schema 自检输出。
 - `evidence/02-full-validation.txt`：AC.2 的示例包全量校验输出。
-- `evidence/03-pytest.txt`：**10 个用例**的 pytest 输出（`-v`，逐条 PASSED）。
+- `evidence/03-pytest.txt`：**12 个用例**的 pytest 输出（`-v`，逐条 PASSED）。
 - `evidence/04-negative-tests.txt`：AC.3 的三类负例校验输出。
 - `evidence/05-clean-clone.txt`：干净克隆复核（Schemas 自检 + 全量校验 + pytest + 负例）输出。
 - `evidence/06-schema-enums.txt`：8 份 Schema 的 `enum` 块审计输出（10 个枚举块及全部取值）。

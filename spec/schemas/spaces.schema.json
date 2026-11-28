@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://clawhunt.local/schemas/spaces.schema.json",
+  "$id": "urn:clawhunt:config-package:schemas:spaces.schema.json",
   "title": "新会所开通配置包 · spaces.yaml",
   "type": "object",
   "additionalProperties": false,

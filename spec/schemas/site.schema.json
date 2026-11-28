@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://clawhunt.local/schemas/site.schema.json",
+  "$id": "urn:clawhunt:config-package:schemas:site.schema.json",
   "title": "新会所开通配置包 · site.yaml",
   "type": "object",
   "additionalProperties": false,
