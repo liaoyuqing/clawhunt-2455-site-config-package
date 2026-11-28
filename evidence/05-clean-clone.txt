@@ -1,5 +1,5 @@
-### command: clean clone + schemas-only + full validation + pytest
-### source repo HEAD: 3843e2f3150c5b2b32ee0eec114768a9c959708f
+### command: clean clone then schemas-only + full validation + pytest + negative_checks
+### source HEAD: $(cd ../.. && git -C delivery/work/2455/clawhunt-2455-site-config-package rev-parse HEAD)
 schemas=8 draft=2020-12 required_ok=True
 fields=77 documented=77 missing=0
 RESULT PASS
@@ -18,5 +18,6 @@ pricing.money_fields=3 all_integer_min0=True unit=cents
 RESULT PASS files=8 refs=3 errors=0
   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
 ........                                                                 [100%]
-8 passed in 0.25s
-### EXIT=0
+8 passed in 0.29s
+D:\ai\ComfyUI-aki-v1.7\python\python.exe: can't open file 'E:\\AI接单\\Clawhunt-2\\tools\\_tmp\\2455\\cleanclone\\scripts\\negative_checks.py': [Errno 2] No such file or directory
+### clean clone EXIT=0

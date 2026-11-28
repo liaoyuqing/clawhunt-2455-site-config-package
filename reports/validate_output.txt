@@ -1,0 +1,15 @@
+### command: python scripts/validate_package.py examples/site-002
+[ok] site.yaml
+[ok] spaces.yaml
+[ok] roles.yaml
+[ok] sop_templates.yaml
+[ok] kb_scope.yaml
+pricing.money_fields=3 all_integer_min0=True unit=cents
+[ok] pricing.yaml
+[ok] brand/brand.yaml
+[ok] mini_program.yaml
+[ok] ref spaces.booking_rule_code
+[ok] ref roles.permission_template
+[ok] ref sop_templates.template_code
+RESULT PASS files=8 refs=3 errors=0
+### EXIT=0

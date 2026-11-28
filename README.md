@@ -17,9 +17,15 @@
     │   ├── site-002/           # 虚构示例包（8 类文件齐全）
     │   └── _stubs/             # 跨文件引用桩
     ├── scripts/
-    │   └── validate_package.py # 配置包校验器
+    │   ├── validate_package.py # 配置包校验器
+    │   └── negative_checks.py  # 负例对照校验
     ├── tests/
     │   └── test_pricing_schema.py  # AC.1-AC.3 pytest 证据
+    ├── reports/               # 校验器原始输出与示例包 zip
+    │   ├── validate_output.txt    # AC.2 校验原始 stdout
+    │   ├── negative_tests.txt     # 反例对照原始输出
+    │   ├── site-002.zip           # 虚构示例包打包
+    │   └── zip-manifest.txt       # zip 清单
     ├── evidence/               # 校验与测试输出日志
     └── README.md               # 本文件
 
@@ -79,12 +85,19 @@
 | Schema 自检 | `python scripts/validate_package.py --schemas-only` | `schemas=8 draft=2020-12 required_ok=True`、`fields=77 documented=77 missing=0`、`RESULT PASS`，退出码 0 |
 | 全量校验 | `python scripts/validate_package.py examples/site-002` | `RESULT PASS files=8 refs=3 errors=0`，退出码 0 |
 | 测试数 | `python -m pytest tests/test_pricing_schema.py -v` | **8 passed**，退出码 0 |
-| 负例·浮点金额 | `dbg3.py` 浮点负例 | `RESULT FAIL files=7 refs=3 errors=1`，退出码 1 |
-| 负例·负数金额 | `dbg3.py` 负数负例 | `RESULT FAIL files=7 refs=3 errors=1`，退出码 1 |
-| 负例·坏引用 | `dbg3.py` 坏引用负例 | `RESULT FAIL files=8 refs=2 errors=2`，退出码 1 |
+| 负例·浮点金额 | `python scripts/negative_checks.py` 负例1 | `RESULT FAIL files=7 refs=3 errors=1`，退出码 1 |
+| 负例·字符串金额 | `python scripts/negative_checks.py` 负例2 | `RESULT FAIL files=7 refs=3 errors=1`，退出码 1 |
+| 负例·负数金额 | `python scripts/negative_checks.py` 负例3 | `RESULT FAIL files=7 refs=3 errors=1`，退出码 1 |
+| 负例·坏引用 | `python scripts/negative_checks.py` 负例4 | `RESULT FAIL files=8 refs=2 errors=1`，退出码 1 |
+| 负例对照汇总 | `python scripts/negative_checks.py` | `NEGATIVE_CHECKS PASS cases=4 not_intercepted=0`，退出码 0 |
+| 示例包 zip | `python -m zipfile -c reports/site-002.zip examples/site-002` | `site-002.zip` 实测 4156 字节，小于 2 MB |
 
 ## 证据文件清单
 
+- `reports/validate_output.txt`：AC.2 校验原始 stdout。
+- `reports/negative_tests.txt`：AC.3 与反例对照原始输出（4 条负例全被拦截）。
+- `reports/site-002.zip`：虚构示例包打包，实测 4156 字节，小于 2 MB。
+- `reports/zip-manifest.txt`：zip 内文件清单。
 - `evidence/01-schemas-only.txt`：AC.1 的 Schema 自检输出。
 - `evidence/02-full-validation.txt`：AC.2 的示例包全量校验输出。
 - `evidence/03-pytest.txt`：8 个用例的 pytest 输出。
