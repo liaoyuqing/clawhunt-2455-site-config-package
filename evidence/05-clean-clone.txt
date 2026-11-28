@@ -1,8 +1,18 @@
-### command: clean clone then schemas-only + full validation + pytest + negative_checks
-### source HEAD: $(cd ../.. && git -C delivery/work/2455/clawhunt-2455-site-config-package rev-parse HEAD)
+### clean clone verification generated 2026-11-28 14:03:53
+### interpreter: C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe
+### clone source: E:/AI接单/Clawhunt-2/delivery/work/2455/clawhunt-2455-site-config-package
+### source repo HEAD: 5adce615b1b2e3de7b930a7f14419e2f967f12dc
+### clean clone HEAD: 5adce615b1b2e3de7b930a7f14419e2f967f12dc
+### clean clone path: E:/AI接单/Clawhunt-2/delivery/work/2455/clean
+
+### command: python scripts/validate_package.py --schemas-only
+### schemas-only EXIT=0
 schemas=8 draft=2020-12 required_ok=True
 fields=77 documented=77 missing=0
 RESULT PASS
+
+### command: python scripts/validate_package.py examples/site-002
+### full validation EXIT=0
 [ok] site.yaml
 [ok] spaces.yaml
 [ok] roles.yaml
@@ -16,8 +26,74 @@ pricing.money_fields=3 all_integer_min0=True unit=cents
 [ok] ref roles.permission_template
 [ok] ref sop_templates.template_code
 RESULT PASS files=8 refs=3 errors=0
-  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+### command: python -m pytest tests/test_pricing_schema.py -q
+### pytest EXIT=0
 ........                                                                 [100%]
-8 passed in 0.29s
-D:\ai\ComfyUI-aki-v1.7\python\python.exe: can't open file 'E:\\AI接单\\Clawhunt-2\\tools\\_tmp\\2455\\cleanclone\\scripts\\negative_checks.py': [Errno 2] No such file or directory
-### clean clone EXIT=0
+8 passed in 0.26s
+
+### command: python scripts/negative_checks.py
+### negative_checks EXIT=0
+==== 负例1 金额为浮点 128.00 ====
+[ok] site.yaml
+[ok] spaces.yaml
+[ok] roles.yaml
+[ok] sop_templates.yaml
+[ok] kb_scope.yaml
+pricing.money_fields=3 all_integer_min0=False unit=cents
+[ok] brand/brand.yaml
+[ok] mini_program.yaml
+[ok] ref spaces.booking_rule_code
+[ok] ref roles.permission_template
+[ok] ref sop_templates.template_code
+RESULT FAIL files=7 refs=3 errors=1
+pricing.yaml:8 unit_price_cents expected integer
+expect: pricing.yaml:8 unit_price_cents expected integer | exit=1
+==== 负例2 金额为字符串 128.00 ====
+[ok] site.yaml
+[ok] spaces.yaml
+[ok] roles.yaml
+[ok] sop_templates.yaml
+[ok] kb_scope.yaml
+pricing.money_fields=3 all_integer_min0=False unit=cents
+[ok] brand/brand.yaml
+[ok] mini_program.yaml
+[ok] ref spaces.booking_rule_code
+[ok] ref roles.permission_template
+[ok] ref sop_templates.template_code
+RESULT FAIL files=7 refs=3 errors=1
+pricing.yaml:8 unit_price_cents expected integer
+expect: pricing.yaml:8 unit_price_cents expected integer | exit=1
+==== 负例3 金额为负数 -1 ====
+[ok] site.yaml
+[ok] spaces.yaml
+[ok] roles.yaml
+[ok] sop_templates.yaml
+[ok] kb_scope.yaml
+pricing.money_fields=3 all_integer_min0=False unit=cents
+[ok] brand/brand.yaml
+[ok] mini_program.yaml
+[ok] ref spaces.booking_rule_code
+[ok] ref roles.permission_template
+[ok] ref sop_templates.template_code
+RESULT FAIL files=7 refs=3 errors=1
+pricing.yaml:16 deposit_cents minimum: 0
+expect: pricing.yaml:16 deposit_cents minimum: 0 | exit=1
+==== 负例4 预约规则编码不存在 ====
+[ok] site.yaml
+[ok] spaces.yaml
+[ok] roles.yaml
+[ok] sop_templates.yaml
+[ok] kb_scope.yaml
+pricing.money_fields=3 all_integer_min0=True unit=cents
+[ok] pricing.yaml
+[ok] brand/brand.yaml
+[ok] mini_program.yaml
+[ok] ref roles.permission_template
+[ok] ref sop_templates.template_code
+RESULT FAIL files=8 refs=2 errors=1
+ref spaces.yaml:12 booking_rule_code=RB-999 not found
+expect: ref spaces.yaml:12 booking_rule_code=RB-999 not found | exit=1
+NEGATIVE_CHECKS PASS cases=4 not_intercepted=0
+
+### RESULT: four commands run, non-zero exits = 0
