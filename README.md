@@ -1,0 +1,103 @@
+# ClawHunt 工单 2455 · 新会所开通配置包目录结构与字段规范
+
+本仓库交付 ClawHunt 工单 **2455**（S6-PLAN-006）：会员空间平台「新会所开通」的配置包目录结构与字段规范。
+
+内容包含 8 类文件的 JSON Schema、字段说明、虚构示例包与校验器，并按买方验收标准（AC.1–AC.3）逐条给出复现步骤与实测数字。
+
+全部名称、编码、金额均为**虚构测试数据**，不含任何真实个人信息、企业信息或客户名称。
+
+## 目录结构
+
+    clawhunt-2455-site-config-package/
+    ├── spec/
+    │   ├── schemas/            # 8 份 JSON Schema（draft 2020-12）
+    │   ├── field-reference.md  # 字段说明表（77 个字段）
+    │   └── config-package.md   # 规范文档
+    ├── examples/
+    │   ├── site-002/           # 虚构示例包（8 类文件齐全）
+    │   └── _stubs/             # 跨文件引用桩
+    ├── scripts/
+    │   └── validate_package.py # 配置包校验器
+    ├── tests/
+    │   └── test_pricing_schema.py  # AC.1-AC.3 pytest 证据
+    ├── evidence/               # 校验与测试输出日志
+    └── README.md               # 本文件
+
+## A.2-1 依赖与运行环境
+
+仅需 Python 与两个第三方库，不访问网络、不连接数据库、不需要任何密钥。
+
+### 环境版本（实测）
+
+| 组件 | 版本 |
+| --- | --- |
+| Python | 3.11.9 |
+| jsonschema | 4.26.0 |
+| PyYAML | 6.x |
+| pytest | 9.2.0 |
+
+### 安装与自检命令
+
+命令（在仓库根目录执行）：
+
+    python --version
+    python -m pip show jsonschema PyYAML
+    python scripts/validate_package.py --schemas-only
+
+预期输出：
+
+    Python 3.11.9
+    schemas=8 draft=2020-12 required_ok=True
+    fields=77 documented=77 missing=0
+    RESULT PASS
+    （退出码 0）
+
+## A.2-2 逐条复现步骤（每条 AC：怎么验 → 看到什么 → 证据文件）
+
+### AC.1 8 类文件均有 JSON Schema 与字段说明，必填项与枚举已标注
+
+- 怎么验：检查 `spec/schemas/` 下 8 份 Schema 均为 draft 2020-12、均声明 `required`；字段说明表 `spec/field-reference.md` 覆盖全部字段；运行 `python scripts/validate_package.py --schemas-only`。
+- 看到什么：`schemas=8 draft=2020-12 required_ok=True`、`fields=77 documented=77 missing=0`、`RESULT PASS`，退出码 0。8 份 Schema 文件：`site/spaces/roles/sop_templates/kb_scope/pricing/brand/mini_program`，字段说明见 `spec/field-reference.md`。
+- 证据：`evidence/01-schemas-only.txt`；pytest 用例 `tests/test_pricing_schema.py::test_ac1_all_eight_schemas_present_and_valid` 与 `::test_ac1_field_reference_documents_every_field`。
+
+### AC.2 虚构示例包能通过全部 Schema 校验
+
+- 怎么验：运行 `python scripts/validate_package.py examples/site-002`。
+- 看到什么：8 个文件逐条 `[ok]`、3 条引用 `[ok]`、`RESULT PASS files=8 refs=3 errors=0`，退出码 0。
+- 证据：`evidence/02-full-validation.txt`；pytest 用例 `::test_ac2_example_package_passes_all_schemas`。
+
+### AC.3 pricing.yaml 中金额字段在 Schema 里约束为非负整数，单位为分
+
+- 怎么验：查看 `spec/schemas/pricing.schema.json` 的 `$defs/money`（`type: integer`、`minimum: 0`），三个金额字段均引用 `$defs/money`；运行负例校验（把 `unit_price_cents` 改成浮点或负数、把引用改错）与 pytest。
+- 看到什么：正例 `pricing.money_fields=3 all_integer_min0=True unit=cents`；浮点负例报 `pricing.yaml:8 unit_price_cents expected integer`，负数负例报 `pricing.yaml:16 deposit_cents minimum: 0`，坏引用报 `ref spaces.yaml:12 booking_rule_code=RB-999 not found`，均为 `RESULT FAIL`、退出码 1。
+- 证据：`evidence/04-negative-tests.txt`；pytest 用例 `::test_ac3_money_schema_is_nonnegative_integer`、`::test_ac3_example_prices_are_nonnegative_integer_cents`、`::test_ac3_float_price_is_rejected`、`::test_ac3_negative_price_is_rejected`、`::test_ac3_bad_ref_is_rejected`。
+
+## A.2-3 实测数字（全部真实运行得到）
+
+| 项 | 命令 | 实测结果 |
+| --- | --- | --- |
+| Schema 自检 | `python scripts/validate_package.py --schemas-only` | `schemas=8 draft=2020-12 required_ok=True`、`fields=77 documented=77 missing=0`、`RESULT PASS`，退出码 0 |
+| 全量校验 | `python scripts/validate_package.py examples/site-002` | `RESULT PASS files=8 refs=3 errors=0`，退出码 0 |
+| 测试数 | `python -m pytest tests/test_pricing_schema.py -v` | **8 passed**，退出码 0 |
+| 负例·浮点金额 | `dbg3.py` 浮点负例 | `RESULT FAIL files=7 refs=3 errors=1`，退出码 1 |
+| 负例·负数金额 | `dbg3.py` 负数负例 | `RESULT FAIL files=7 refs=3 errors=1`，退出码 1 |
+| 负例·坏引用 | `dbg3.py` 坏引用负例 | `RESULT FAIL files=8 refs=2 errors=2`，退出码 1 |
+
+## 证据文件清单
+
+- `evidence/01-schemas-only.txt`：AC.1 的 Schema 自检输出。
+- `evidence/02-full-validation.txt`：AC.2 的示例包全量校验输出。
+- `evidence/03-pytest.txt`：8 个用例的 pytest 输出。
+- `evidence/04-negative-tests.txt`：AC.3 的三类负例校验输出。
+
+## 对接点（接口桩）
+
+配置包中跨文件引用由 `examples/_stubs/` 下的接口桩提供，平台真实接口就绪后替换桩即可，字段键名保持一致：
+
+- `booking-rules.yaml`：`rules[].code`，供 `spaces.yaml` 的 `booking_rule_code` 引用。
+- `permissions.yaml`：`permission_templates`，供 `roles.yaml` 的 `permission_template` 引用。
+- `sop-templates.yaml`：`templates[]`，供 `sop_templates.yaml` 的 `template_code` + `version` 引用。
+
+## 平台技术约定
+
+本交付物面向会员空间平台，遵循平台统一约定：后端 Python 3.11+ / FastAPI / SQLAlchemy 2 / Alembic / PostgreSQL / Redis；前端 React + TypeScript + TDesign；业务表统一含 `id`(UUID) / `org_id` / `site_id` / `created_at` / `created_by` / `updated_at` / `deleted_at`（软删除）；配置与密钥只从环境变量读取；不引入向境外发送数据的第三方 SDK；仅使用虚构测试数据。详见 `spec/config-package.md` 第 6 节。

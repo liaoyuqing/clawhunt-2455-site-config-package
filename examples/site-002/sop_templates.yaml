@@ -1,0 +1,12 @@
+package_version: v1.0.0
+site_code: SIT-002
+templates:
+  - template_code: SOP-ONB-01
+    version: v1.0.0
+    sla_overrides:
+      response_minutes: 30
+      resolution_hours: 4
+  - template_code: SOP-OPS-01
+    version: v2.1.0
+    sla_overrides:
+      escalation_hours: 2

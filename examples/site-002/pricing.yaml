@@ -1,0 +1,25 @@
+package_version: v1.0.0
+site_code: SIT-002
+currency: CNY
+items:
+  - item_code: PR-001
+    item_name: 洽谈室甲（半日）
+    item_type: meeting_room
+    unit_price_cents: 12800
+    deposit_cents: 5000
+    service_fee_cents: 800
+    unit: day
+  - item_code: PR-002
+    item_name: 工位 A-01（月租）
+    item_type: workstation
+    unit_price_cents: 880000
+    deposit_cents: 20000
+    service_fee_cents: 3000
+    unit: month
+  - item_code: PR-003
+    item_name: 多功能厅（场次）
+    item_type: event_space
+    unit_price_cents: 580000
+    deposit_cents: 30000
+    service_fee_cents: 15000
+    unit: event

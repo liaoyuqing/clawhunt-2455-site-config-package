@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawhunt.local/schemas/spaces.schema.json",
+  "title": "新会所开通配置包 · spaces.yaml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package_version",
+    "site_code",
+    "floors"
+  ],
+  "properties": {
+    "package_version": {
+      "$ref": "#/$defs/package_version"
+    },
+    "site_code": {
+      "type": "string",
+      "pattern": "^SIT-[A-Z0-9]{3}$",
+      "description": "会所编码，须与 site.yaml 一致"
+    },
+    "floors": {
+      "type": "array",
+      "minItems": 1,
+      "description": "楼层与空间结构",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "floor_code",
+          "floor_name",
+          "areas"
+        ],
+        "properties": {
+          "floor_code": {
+            "$ref": "#/$defs/code",
+            "description": "楼层编码"
+          },
+          "floor_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "楼层名称"
+          },
+          "areas": {
+            "type": "array",
+            "minItems": 1,
+            "description": "区域列表",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "area_code",
+                "area_name",
+                "area_type",
+                "capacity",
+                "booking_rule_code",
+                "rooms",
+                "workstations"
+              ],
+              "properties": {
+                "area_code": {
+                  "$ref": "#/$defs/code",
+                  "description": "区域编码"
+                },
+                "area_name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "区域名称"
+                },
+                "area_type": {
+                  "type": "string",
+                  "enum": [
+                    "lobby",
+                    "office",
+                    "meeting",
+                    "event",
+                    "service"
+                  ],
+                  "description": "区域类型"
+                },
+                "capacity": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "区域容量（人数）"
+                },
+                "booking_rule_code": {
+                  "$ref": "#/$defs/code",
+                  "description": "预约规则编码，须存在于规则字典"
+                },
+                "rooms": {
+                  "type": "array",
+                  "description": "会议室列表",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "room_code",
+                      "room_name",
+                      "capacity",
+                      "booking_rule_code"
+                    ],
+                    "properties": {
+                      "room_code": {
+                        "$ref": "#/$defs/code",
+                        "description": "会议室编码"
+                      },
+                      "room_name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "description": "会议室名称"
+                      },
+                      "capacity": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "会议室容量（人）"
+                      },
+                      "booking_rule_code": {
+                        "$ref": "#/$defs/code",
+                        "description": "会议室预约规则编码，须存在于规则字典"
+                      }
+                    }
+                  }
+                },
+                "workstations": {
+                  "type": "array",
+                  "description": "工位列表",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "workstation_code",
+                      "workstation_name",
+                      "capacity"
+                    ],
+                    "properties": {
+                      "workstation_code": {
+                        "$ref": "#/$defs/code",
+                        "description": "工位编码"
+                      },
+                      "workstation_name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "description": "工位名称"
+                      },
+                      "capacity": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "工位容量（人）"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "package_version": {
+      "type": "string",
+      "pattern": "^v\\d+\\.\\d+\\.\\d+$",
+      "description": "配置包版本号，形如 v1.0.0"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,31}$",
+      "description": "通用编码（大写字母开头，允许数字、-、_）"
+    },
+    "money": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "金额，单位为分，非负整数"
+    }
+  }
+}

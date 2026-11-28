@@ -1,0 +1,18 @@
+package_version: v1.0.0
+site_code: SIT-002
+site_name: 示例二号会所
+org_id: ORG-0001
+timezone: Asia/Shanghai
+business_hours:
+  open: "08:30"
+  close: "21:00"
+enabled_modules:
+  - member_crm
+  - knowledge_base
+  - sop_workbench
+  - resource_matching
+  - business_ops
+  - mini_program
+  - portal
+  - dashboard
+  - ai_assistant

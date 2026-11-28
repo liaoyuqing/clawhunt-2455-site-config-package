@@ -1,0 +1,89 @@
+# 新会所开通配置包 · 目录结构与字段规范
+
+> ClawHunt 工单 2455（S6-PLAN-006）交付规范文档。
+> 本规范定义会员空间平台「新会所开通」所交付配置包的目录结构、8 类文件、字段约束与校验方式。
+> 全部名称、编码、金额均为虚构测试数据，不含任何真实个人信息或企业信息。
+
+## 1. 适用范围与目标
+
+新会所开通流程需要一份自包含的配置包，描述一个会所的基础信息、空间、角色、SOP 模板、知识库范围、价目、品牌与小程序入口。本规范给出该配置包的目录结构、每类文件的 JSON Schema 与字段说明，并提供校验器，保证配置包结构一致、必填项与枚举受约束、金额单位统一为分。
+
+## 2. 目录结构
+
+    配置包根目录/
+    ├── package.yaml          # 配置包元信息（包名、版本、描述）
+    ├── README.md             # 该配置包的说明
+    ├── site.yaml             # 1. 会所基础信息
+    ├── spaces.yaml           # 2. 空间与场地
+    ├── roles.yaml            # 3. 角色与权限模板
+    ├── sop_templates.yaml    # 4. SOP 模板
+    ├── kb_scope.yaml         # 5. 知识库范围
+    ├── pricing.yaml          # 6. 价目
+    ├── brand/
+    │   ├── brand.yaml        # 7. 品牌与视觉
+    │   └── logo.svg          # 品牌资产
+    └── mini_program.yaml     # 8. 小程序入口
+
+配套目录（支撑校验，不属于配置包内容）：
+
+- `spec/schemas/`：8 份 JSON Schema（draft 2020-12）。
+- `spec/field-reference.md`：字段说明表（77 个字段）。
+- `spec/config-package.md`：本规范文档。
+- `examples/site-002/`：虚构示例包（8 类文件齐全）。
+- `examples/_stubs/`：跨文件引用桩（booking-rules / permissions / sop-templates）。
+- `scripts/validate_package.py`：校验器。
+
+## 3. 八类文件与 Schema
+
+| 序号 | 配置文件 | Schema | 说明 |
+| --- | --- | --- | --- |
+| 1 | site.yaml | site.schema.json | 会所基础信息 |
+| 2 | spaces.yaml | spaces.schema.json | 空间与场地 |
+| 3 | roles.yaml | roles.schema.json | 角色与权限模板 |
+| 4 | sop_templates.yaml | sop_templates.schema.json | SOP 模板 |
+| 5 | kb_scope.yaml | kb_scope.schema.json | 知识库范围 |
+| 6 | pricing.yaml | pricing.schema.json | 价目（金额单位为分） |
+| 7 | brand/brand.yaml | brand.schema.json | 品牌与视觉 |
+| 8 | mini_program.yaml | mini_program.schema.json | 小程序入口 |
+
+每类文件都同时具备 JSON Schema（在 `spec/schemas/`）与字段说明（在 `spec/field-reference.md`），必填项通过 `required` 标注，枚举通过 `enum` 标注。
+
+## 4. 通用字段约定
+
+- `package_version`：字符串，匹配 `v` 加三段数字，形如 `v1.0.0`。
+- 编码类字段：字符串，大写字母开头，允许字母、数字、`-`、`_`，长度 1–32。
+- 金额类字段：整数，`minimum: 0`，单位为分（见第 5 节）。
+- `currency`：枚举，当前取值仅 `CNY`。
+- 必填项：每份 Schema 的 `required` 数组已标注。
+- 枚举项：类型为 string 且带 `enum` 的字段，全部取值已在 Schema 与字段说明中列出。
+
+## 5. 金额约定（对应 AC.3）
+
+- 所有金额字段一律以「分」存整数，不使用浮点数、不使用字符串。
+- 金额字段在 Schema 中通过 `$defs/money` 引用；`money` 定义为 `type: integer`、`minimum: 0`。
+- pricing.yaml 的金额字段为 `unit_price_cents`、`deposit_cents`、`service_fee_cents`，三者均引用 `$defs/money`。
+- 校验器对每个价目项、每个金额字段逐个检查：出现非整数或负数即判失败，并给出文件名、行号与原因。
+- 示例：`unit_price_cents: 12800` 表示 128.00 元。
+
+## 6. 平台技术约定对照
+
+本配置包是会员空间平台「新会所开通」的交付物，遵循平台统一技术约定：
+
+- 后端：Python 3.11+ / FastAPI / SQLAlchemy 2 / Alembic / PostgreSQL / Redis。
+- 前端：React + TypeScript + TDesign。
+- 平台业务表统一含 `id`(UUID) / `org_id` / `site_id` / `created_at` / `created_by` / `updated_at` / `deleted_at`（软删除）。
+- 配置与密钥只从环境变量读取；仓库内不出现任何密钥、账号或客户名称。
+- 不引入向境外发送数据的第三方 SDK。
+- 仅使用虚构测试数据，不使用任何真实个人信息或企业信息。
+
+> 说明：配置包内的 YAML 字段遵循本规范定义的 Schema；平台业务表字段约定作用于平台数据库模型，两者相互独立、不冲突。
+
+## 7. 跨文件引用桩（对接点）
+
+配置包中的引用不在包内自证，而是引用平台既有数据，校验时使用接口桩：
+
+- `spaces.yaml` 的 `booking_rule_code` 引用 `examples/_stubs/booking-rules.yaml` 的 `rules[].code`。
+- `roles.yaml` 的 `permission_template` 引用 `examples/_stubs/permissions.yaml` 的 `permission_templates`。
+- `sop_templates.yaml` 的 `template_code` + `version` 引用 `examples/_stubs/sop-templates.yaml` 的 `templates`。
+
+平台真实接口就绪后，将桩替换为对应 API 即可，字段键名保持一致。

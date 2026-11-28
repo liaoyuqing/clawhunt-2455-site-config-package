@@ -1,0 +1,9 @@
+# 桩：权限模板库（S2-IAM 侧接口的本地替身）
+# 生产对接点：由 S2-IAM 提供权限模板键；替换时保持键名不变即可。
+permission_templates:
+  site_admin:
+    description: 会所管理员权限模板
+  front_desk:
+    description: 前台接待权限模板
+  site_ops:
+    description: 会所运营权限模板

@@ -1,0 +1,5 @@
+### command: python scripts/validate_package.py --schemas-only
+schemas=8 draft=2020-12 required_ok=True
+fields=77 documented=77 missing=0
+RESULT PASS
+### EXIT=0

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawhunt.local/schemas/pricing.schema.json",
+  "title": "新会所开通配置包 · pricing.yaml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package_version",
+    "site_code",
+    "currency",
+    "items"
+  ],
+  "properties": {
+    "package_version": {
+      "$ref": "#/$defs/package_version"
+    },
+    "site_code": {
+      "type": "string",
+      "pattern": "^SIT-[A-Z0-9]{3}$",
+      "description": "会所编码"
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "CNY"
+      ],
+      "description": "币种，金额单位为分"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "description": "场地与服务价目，金额字段单位为分",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_code",
+          "item_name",
+          "item_type",
+          "unit_price_cents",
+          "deposit_cents",
+          "service_fee_cents",
+          "unit"
+        ],
+        "properties": {
+          "item_code": {
+            "$ref": "#/$defs/code",
+            "description": "价目项编码"
+          },
+          "item_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "价目项名称"
+          },
+          "item_type": {
+            "type": "string",
+            "enum": [
+              "meeting_room",
+              "workstation",
+              "service",
+              "event_space"
+            ],
+            "description": "价目项类型"
+          },
+          "unit_price_cents": {
+            "$ref": "#/$defs/money",
+            "description": "单价（分），非负整数"
+          },
+          "deposit_cents": {
+            "$ref": "#/$defs/money",
+            "description": "押金（分），非负整数"
+          },
+          "service_fee_cents": {
+            "$ref": "#/$defs/money",
+            "description": "服务费（分），非负整数"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "hour",
+              "day",
+              "month",
+              "event"
+            ],
+            "description": "计价单位"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "package_version": {
+      "type": "string",
+      "pattern": "^v\\d+\\.\\d+\\.\\d+$",
+      "description": "配置包版本号，形如 v1.0.0"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,31}$",
+      "description": "通用编码（大写字母开头，允许数字、-、_）"
+    },
+    "money": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "金额，单位为分，非负整数"
+    }
+  }
+}

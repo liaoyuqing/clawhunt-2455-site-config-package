@@ -1,0 +1,19 @@
+package_version: v1.0.0
+site_code: SIT-002
+home_modules:
+  - module_code: MP-HOME
+    module_name: 会所首页
+    enabled: true
+    sort: 1
+  - module_code: MP-ACT
+    module_name: 活动
+    enabled: true
+    sort: 2
+  - module_code: MP-SVC
+    module_name: 服务预约
+    enabled: false
+    sort: 3
+activity_types:
+  - lecture
+  - salon
+  - workshop

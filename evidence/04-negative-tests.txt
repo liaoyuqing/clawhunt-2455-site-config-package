@@ -1,0 +1,64 @@
+### command: python E:/AI接单/Clawhunt-2/tools/_tmp/2455/dbg3.py (negative cases)
+==== NEGATIVE float price ====
+[ok] site.yaml
+[ok] spaces.yaml
+[ok] roles.yaml
+[ok] sop_templates.yaml
+[ok] kb_scope.yaml
+pricing.money_fields=3 all_integer_min0=False unit=cents
+[ok] brand/brand.yaml
+[ok] mini_program.yaml
+[ok] ref spaces.booking_rule_code
+[ok] ref roles.permission_template
+[ok] ref sop_templates.template_code
+RESULT FAIL files=7 refs=3 errors=1
+pricing.yaml:8 unit_price_cents expected integer
+EXIT: 1
+==== NEGATIVE negative price ====
+[ok] site.yaml
+[ok] spaces.yaml
+[ok] roles.yaml
+[ok] sop_templates.yaml
+[ok] kb_scope.yaml
+pricing.money_fields=3 all_integer_min0=False unit=cents
+[ok] brand/brand.yaml
+[ok] mini_program.yaml
+[ok] ref spaces.booking_rule_code
+[ok] ref roles.permission_template
+[ok] ref sop_templates.template_code
+RESULT FAIL files=7 refs=3 errors=1
+pricing.yaml:16 deposit_cents minimum: 0
+EXIT: 1
+==== NEGATIVE bad ref ====
+[ok] site.yaml
+[ok] spaces.yaml
+[ok] roles.yaml
+[ok] sop_templates.yaml
+[ok] kb_scope.yaml
+pricing.money_fields=3 all_integer_min0=True unit=cents
+[ok] pricing.yaml
+[ok] brand/brand.yaml
+[ok] mini_program.yaml
+[ok] ref roles.permission_template
+[ok] ref sop_templates.template_code
+RESULT FAIL files=8 refs=2 errors=2
+ref spaces.yaml:12 booking_rule_code=RB-999 not found
+ref spaces.yaml:12 booking_rule_code=RB-999 not found
+EXIT: 1
+==== POSITIVE good package ====
+[ok] site.yaml
+[ok] spaces.yaml
+[ok] roles.yaml
+[ok] sop_templates.yaml
+[ok] kb_scope.yaml
+pricing.money_fields=3 all_integer_min0=True unit=cents
+[ok] pricing.yaml
+[ok] brand/brand.yaml
+[ok] mini_program.yaml
+[ok] ref spaces.booking_rule_code
+[ok] ref roles.permission_template
+[ok] ref sop_templates.template_code
+RESULT PASS files=8 refs=3 errors=0
+EXIT: 0
+SUMMARY: float_fail=True neg_fail=True ref_fail=True good_pass=True
+### EXIT=0

@@ -1,0 +1,7 @@
+# 桩：机构 SOP 模板库索引（S3-SOP 侧接口的本地替身）
+# 生产对接点：由 S3-SOP 提供模板索引；替换时保持 (template_code, version) 组合不变即可。
+templates:
+  - template_code: SOP-ONB-01
+    version: v1.0.0
+  - template_code: SOP-OPS-01
+    version: v2.1.0

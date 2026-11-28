@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawhunt.local/schemas/site.schema.json",
+  "title": "新会所开通配置包 · site.yaml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package_version",
+    "site_code",
+    "site_name",
+    "org_id",
+    "timezone",
+    "business_hours",
+    "enabled_modules"
+  ],
+  "properties": {
+    "package_version": {
+      "$ref": "#/$defs/package_version"
+    },
+    "site_code": {
+      "type": "string",
+      "pattern": "^SIT-[A-Z0-9]{3}$",
+      "description": "会所编码，全包唯一"
+    },
+    "site_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "会所名称（虚构）"
+    },
+    "org_id": {
+      "type": "string",
+      "pattern": "^ORG-[A-Z0-9]{2,8}$",
+      "description": "所属组织 ID，引用组织主数据"
+    },
+    "timezone": {
+      "type": "string",
+      "enum": [
+        "Asia/Shanghai",
+        "Asia/Singapore",
+        "Asia/Hong_Kong",
+        "Asia/Tokyo",
+        "UTC"
+      ],
+      "description": "会所时区（IANA 时区）"
+    },
+    "business_hours": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "open",
+        "close"
+      ],
+      "description": "营业时间",
+      "properties": {
+        "open": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "description": "开门时间 HH:MM"
+        },
+        "close": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "description": "闭店时间 HH:MM"
+        }
+      }
+    },
+    "enabled_modules": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "启用模块清单",
+      "items": {
+        "type": "string",
+        "enum": [
+          "member_crm",
+          "knowledge_base",
+          "sop_workbench",
+          "resource_matching",
+          "business_ops",
+          "mini_program",
+          "portal",
+          "dashboard",
+          "ai_assistant"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "package_version": {
+      "type": "string",
+      "pattern": "^v\\d+\\.\\d+\\.\\d+$",
+      "description": "配置包版本号，形如 v1.0.0"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,31}$",
+      "description": "通用编码（大写字母开头，允许数字、-、_）"
+    },
+    "money": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "金额，单位为分，非负整数"
+    }
+  }
+}

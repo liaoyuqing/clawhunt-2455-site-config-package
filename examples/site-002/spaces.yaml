@@ -1,0 +1,45 @@
+# 示例二号会所 · 空间与预约规则（虚构示例）
+package_version: v1.0.0
+site_code: SIT-002
+floors:
+  - floor_code: FL-01
+    floor_name: 一层
+    areas:
+      - area_code: AR-0101
+        area_name: 前台接待区
+        area_type: lobby
+        capacity: 20
+        booking_rule_code: RB-001
+        rooms: []
+        workstations: []
+      - area_code: AR-0102
+        area_name: 共享工位区
+        area_type: office
+        capacity: 60
+        booking_rule_code: RB-002
+        rooms:
+          - room_code: RM-0101
+            room_name: 洽谈室甲
+            capacity: 6
+            booking_rule_code: RB-001
+        workstations:
+          - workstation_code: WS-0101
+            workstation_name: 工位 A-01
+            capacity: 1
+          - workstation_code: WS-0102
+            workstation_name: 工位 A-02
+            capacity: 1
+  - floor_code: FL-02
+    floor_name: 二层
+    areas:
+      - area_code: AR-0201
+        area_name: 会议活动区
+        area_type: meeting
+        capacity: 120
+        booking_rule_code: RB-003
+        rooms:
+          - room_code: RM-0201
+            room_name: 多功能厅
+            capacity: 80
+            booking_rule_code: RB-003
+        workstations: []

@@ -1,0 +1,6 @@
+package_version: v1.0.0
+site_code: SIT-002
+primary_color: "#1F5AA6"
+logo:
+  file: logo.svg
+  media_type: image/svg+xml

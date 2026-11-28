@@ -1,0 +1,15 @@
+package_version: v1.0.0
+site_code: SIT-002
+roles:
+  - role_code: RO-001
+    role_name: 会所管理员
+    permission_template: site_admin
+    headcount: 2
+  - role_code: RO-002
+    role_name: 前台接待
+    permission_template: front_desk
+    headcount: 6
+  - role_code: RO-003
+    role_name: 运营专员
+    permission_template: site_ops
+    headcount: 4

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawhunt.local/schemas/sop_templates.schema.json",
+  "title": "新会所开通配置包 · sop_templates.yaml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package_version",
+    "site_code",
+    "templates"
+  ],
+  "properties": {
+    "package_version": {
+      "$ref": "#/$defs/package_version"
+    },
+    "site_code": {
+      "type": "string",
+      "pattern": "^SIT-[A-Z0-9]{3}$",
+      "description": "会所编码"
+    },
+    "templates": {
+      "type": "array",
+      "minItems": 1,
+      "description": "从机构模板库启用的 SOP 模板与会所级 SLA 覆盖值",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "template_code",
+          "version",
+          "sla_overrides"
+        ],
+        "properties": {
+          "template_code": {
+            "$ref": "#/$defs/code",
+            "description": "SOP 模板编码，须存在于机构模板库"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^v\\d+\\.\\d+\\.\\d+$",
+            "description": "模板版本号，须存在于机构模板库该编码下"
+          },
+          "sla_overrides": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "会所级 SLA 覆盖值（缺省沿用模板）",
+            "properties": {
+              "response_minutes": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "响应时限（分钟）"
+              },
+              "resolution_hours": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "解决时限（小时）"
+              },
+              "escalation_hours": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "升级时限（小时）"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "package_version": {
+      "type": "string",
+      "pattern": "^v\\d+\\.\\d+\\.\\d+$",
+      "description": "配置包版本号，形如 v1.0.0"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,31}$",
+      "description": "通用编码（大写字母开头，允许数字、-、_）"
+    },
+    "money": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "金额，单位为分，非负整数"
+    }
+  }
+}

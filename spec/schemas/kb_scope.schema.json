@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawhunt.local/schemas/kb_scope.schema.json",
+  "title": "新会所开通配置包 · kb_scope.yaml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package_version",
+    "site_code",
+    "scopes"
+  ],
+  "properties": {
+    "package_version": {
+      "$ref": "#/$defs/package_version"
+    },
+    "site_code": {
+      "type": "string",
+      "pattern": "^SIT-[A-Z0-9]{3}$",
+      "description": "会所编码"
+    },
+    "scopes": {
+      "type": "array",
+      "minItems": 1,
+      "description": "知识库共享范围",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kb_code",
+          "kb_name",
+          "visibility",
+          "allowed_roles"
+        ],
+        "properties": {
+          "kb_code": {
+            "$ref": "#/$defs/code",
+            "description": "知识库编码"
+          },
+          "kb_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "知识库名称"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "org",
+              "site",
+              "role"
+            ],
+            "description": "共享范围"
+          },
+          "allowed_roles": {
+            "type": "array",
+            "uniqueItems": true,
+            "description": "可见角色编码列表",
+            "items": {
+              "$ref": "#/$defs/code"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "package_version": {
+      "type": "string",
+      "pattern": "^v\\d+\\.\\d+\\.\\d+$",
+      "description": "配置包版本号，形如 v1.0.0"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,31}$",
+      "description": "通用编码（大写字母开头，允许数字、-、_）"
+    },
+    "money": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "金额，单位为分，非负整数"
+    }
+  }
+}

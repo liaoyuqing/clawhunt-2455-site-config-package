@@ -1,0 +1,13 @@
+package_version: v1.0.0
+site_code: SIT-002
+scopes:
+  - kb_code: KB-001
+    kb_name: 会所运营知识库
+    visibility: site
+    allowed_roles:
+      - RO-001
+      - RO-002
+  - kb_code: KB-002
+    kb_name: 入驻服务手册
+    visibility: public
+    allowed_roles: []

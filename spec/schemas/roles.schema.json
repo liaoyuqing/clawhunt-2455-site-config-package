@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawhunt.local/schemas/roles.schema.json",
+  "title": "新会所开通配置包 · roles.yaml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package_version",
+    "site_code",
+    "roles"
+  ],
+  "properties": {
+    "package_version": {
+      "$ref": "#/$defs/package_version"
+    },
+    "site_code": {
+      "type": "string",
+      "pattern": "^SIT-[A-Z0-9]{3}$",
+      "description": "会所编码"
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "description": "岗位角色列表（不含任何人员信息，账号另行开通）",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role_code",
+          "role_name",
+          "permission_template",
+          "headcount"
+        ],
+        "properties": {
+          "role_code": {
+            "$ref": "#/$defs/code",
+            "description": "角色编码"
+          },
+          "role_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "岗位名称"
+          },
+          "permission_template": {
+            "type": "string",
+            "description": "权限模板键，须存在于权限模板库"
+          },
+          "headcount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "编制人数"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "package_version": {
+      "type": "string",
+      "pattern": "^v\\d+\\.\\d+\\.\\d+$",
+      "description": "配置包版本号，形如 v1.0.0"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,31}$",
+      "description": "通用编码（大写字母开头，允许数字、-、_）"
+    },
+    "money": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "金额，单位为分，非负整数"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawhunt.local/schemas/brand.schema.json",
+  "title": "新会所开通配置包 · brand/brand.yaml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package_version",
+    "site_code",
+    "primary_color",
+    "logo"
+  ],
+  "properties": {
+    "package_version": {
+      "$ref": "#/$defs/package_version"
+    },
+    "site_code": {
+      "type": "string",
+      "pattern": "^SIT-[A-Z0-9]{3}$",
+      "description": "会所编码"
+    },
+    "primary_color": {
+      "type": "string",
+      "enum": [
+        "#1F5AA6",
+        "#0E7C66",
+        "#B4632B",
+        "#2B2F36",
+        "#5A6472",
+        "#8A94A6"
+      ],
+      "description": "会所主色，须在品牌规范允许列表内"
+    },
+    "logo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "media_type"
+      ],
+      "description": "会所级 logo 文件",
+      "properties": {
+        "file": {
+          "type": "string",
+          "contentMediaType": "image/svg+xml",
+          "description": "logo 文件名，内容类型由 contentMediaType 声明"
+        },
+        "media_type": {
+          "type": "string",
+          "enum": [
+            "image/svg+xml",
+            "image/png"
+          ],
+          "description": "logo 媒体类型"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "package_version": {
+      "type": "string",
+      "pattern": "^v\\d+\\.\\d+\\.\\d+$",
+      "description": "配置包版本号，形如 v1.0.0"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,31}$",
+      "description": "通用编码（大写字母开头，允许数字、-、_）"
+    },
+    "money": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "金额，单位为分，非负整数"
+    }
+  }
+}
