@@ -1,7 +1,6 @@
 ### command: python -m zipfile -l reports/site-002.zip
 File Name Size
 site-002/                                                 0
-site-002/README.md                                      740
 site-002/kb_scope.yaml                                  273
 site-002/mini_program.yaml                              356
 site-002/pricing.yaml                                   621
@@ -13,5 +12,5 @@ site-002/brand/                                           0
 site-002/brand/brand.yaml                               119
 site-002/brand/logo.svg                                 272
 
-### total entries=12 files=10 bytes=3946
+### total entries=11 files=9 bytes=3292
 ### EXIT=0
