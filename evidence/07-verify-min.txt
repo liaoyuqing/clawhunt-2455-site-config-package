@@ -1,0 +1,11 @@
+### command: python scripts/verify_min.py examples/site-002 spec/schemas
+[ok] site.yaml
+[ok] spaces.yaml
+[ok] roles.yaml
+[ok] sop_templates.yaml
+[ok] kb_scope.yaml
+[ok] pricing.yaml
+[ok] brand/brand.yaml
+[ok] mini_program.yaml
+files=8 errors=0
+### EXIT=0

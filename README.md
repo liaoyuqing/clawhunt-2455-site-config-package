@@ -19,6 +19,7 @@
     ├── scripts/
     │   ├── validate_package.py # 配置包校验器
     │   ├── negative_checks.py  # 负例对照校验
+│   ├── verify_min.py       # 最小可复现校验器（与交付正文内联源码逐字相同）
     │   └── enum_audit.py       # 枚举标注审计
     ├── tests/
     │   └── test_pricing_schema.py  # AC.1-AC.3 pytest 证据
