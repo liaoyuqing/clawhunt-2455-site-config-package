@@ -71,7 +71,9 @@ def _bad_ref(pkg: Path) -> None:
 
 
 def _extra_file(pkg: Path) -> None:
-    (pkg / "package.yaml").write_text("package_version: v1.0.0\n", encoding="utf-8")
+    # 故意放入一个不属于 8 类的多余文件，名字刻意避开 package.yaml，
+    # 以免与「package_version 不是第 9 个元信息文件」的说明产生歧义。
+    (pkg / "extra-notes.yaml").write_text("note: not part of the eight file types\n", encoding="utf-8")
 
 
 def main() -> int:
@@ -80,7 +82,7 @@ def main() -> int:
         ("负例2 金额为字符串 128.00", _quoted, "pricing.yaml:8 unit_price_cents expected integer"),
         ("负例3 金额为负数 -1", _negative, "pricing.yaml:16 deposit_cents minimum: 0"),
         ("负例4 预约规则编码不存在", _bad_ref, "ref spaces.yaml:12 booking_rule_code=RB-999 not found"),
-        ("负例5 多出第 9 类文件", _extra_file, "unexpected file: package.yaml"),
+        ("负例5 多出第 9 类文件", _extra_file, "unexpected file: extra-notes.yaml"),
     ]
     not_intercepted = 0
     for name, mutate, expect in cases:

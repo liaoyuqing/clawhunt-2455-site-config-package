@@ -125,7 +125,7 @@ def test_ac2_package_contains_exactly_eight_file_types():
 def test_ac2_extra_file_is_rejected(tmp_path):
     """多出一个非 8 类文件时必须判失败。"""
     def mutate(dst):
-        (dst / "package.yaml").write_text("package_version: v1.0.0\n", encoding="utf-8")
+        (dst / "extra-notes.yaml").write_text("note: not part of the eight file types\n", encoding="utf-8")
     pkg = _bad_copy(tmp_path, mutate)
     assert v.main([str(pkg)]) != 0
 

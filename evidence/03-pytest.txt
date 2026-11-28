@@ -18,5 +18,5 @@ tests/test_pricing_schema.py::test_ac2_package_contains_exactly_eight_file_types
 tests/test_pricing_schema.py::test_ac2_extra_file_is_rejected PASSED     [ 90%]
 tests/test_pricing_schema.py::test_ac3_bad_ref_is_rejected PASSED        [100%]
 
-============================= 10 passed in 0.27s ==============================
+============================= 10 passed in 0.25s ==============================
 ### EXIT=0
