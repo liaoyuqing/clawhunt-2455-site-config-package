@@ -87,6 +87,7 @@
 | Schema 自检 | `python scripts/validate_package.py --schemas-only` | `schemas=8 draft=2020-12 required_ok=True`、`fields=77 documented=77 missing=0`、`RESULT PASS`，退出码 0 |
 | 全量校验 | `python scripts/validate_package.py examples/site-002` | `RESULT PASS files=8 refs=3 errors=0`，退出码 0 |
 | 测试数 | `python -m pytest tests/test_pricing_schema.py -v` | **10 passed**，退出码 0 |
+| 最小校验器 | `python scripts/verify_min.py examples/site-002 spec/schemas` | `files=8 errors=0`，退出码 0（与交付正文 4.1 节内联源码逐字同源） |
 | 枚举标注 | `python scripts/enum_audit.py` | `RESULT PASS files=8 enum_blocks=10`，退出码 0 |
 | 负例·浮点金额 | `python scripts/negative_checks.py` 负例1 | `RESULT FAIL files=7 refs=3 errors=1`，退出码 1 |
 | 负例·字符串金额 | `python scripts/negative_checks.py` 负例2 | `RESULT FAIL files=7 refs=3 errors=1`，退出码 1 |
@@ -94,17 +95,17 @@
 | 负例·坏引用 | `python scripts/negative_checks.py` 负例4 | `RESULT FAIL files=8 refs=2 errors=1`，退出码 1 |
 | 负例·多余第 9 类文件 | `python scripts/negative_checks.py` 负例5 | `RESULT FAIL files=8 refs=3 errors=1`，退出码 1 |
 | 负例对照汇总 | `python scripts/negative_checks.py` | `NEGATIVE_CHECKS PASS cases=5 not_intercepted=0`，退出码 0 |
-| 示例包 zip | `python -m zipfile -c reports/site-002.zip examples/site-002` | `site-002.zip` 实测 3946 字节，小于 2 MB |
+| 示例包 zip | `python -m zipfile -c reports/site-002.zip examples/site-002` | `site-002.zip` 实测 **3292 字节**、11 个条目（9 文件 + 2 目录），小于 2 MB |
 
 ## 证据文件清单
 
 - `reports/validate_output.txt`：AC.2 校验原始 stdout。
 - `reports/negative_tests.txt`：AC.3 与反例对照原始输出（5 条负例全被拦截）。
-- `reports/site-002.zip`：虚构示例包打包，实测 3946 字节，小于 2 MB。
+- `reports/site-002.zip`：虚构示例包打包，实测 3292 字节，小于 2 MB。
 - `reports/zip-manifest.txt`：zip 内文件清单。
 - `evidence/01-schemas-only.txt`：AC.1 的 Schema 自检输出。
 - `evidence/02-full-validation.txt`：AC.2 的示例包全量校验输出。
-- `evidence/03-pytest.txt`：8 个用例的 pytest 输出。
+- `evidence/03-pytest.txt`：**10 个用例**的 pytest 输出（`-v`，逐条 PASSED）。
 - `evidence/04-negative-tests.txt`：AC.3 的三类负例校验输出。
 - `evidence/05-clean-clone.txt`：干净克隆复核（Schemas 自检 + 全量校验 + pytest + 负例）输出。
 - `evidence/06-schema-enums.txt`：8 份 Schema 的 `enum` 块审计输出（10 个枚举块及全部取值）。
