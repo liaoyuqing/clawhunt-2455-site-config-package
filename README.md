@@ -89,6 +89,7 @@
 - `evidence/02-full-validation.txt`：AC.2 的示例包全量校验输出。
 - `evidence/03-pytest.txt`：8 个用例的 pytest 输出。
 - `evidence/04-negative-tests.txt`：AC.3 的三类负例校验输出。
+- `evidence/05-clean-clone.txt`：干净克隆复核（Schemas 自检 + 全量校验 + pytest）输出。
 
 ## 对接点（接口桩）
 
